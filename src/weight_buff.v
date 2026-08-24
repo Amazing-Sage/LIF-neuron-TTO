@@ -26,7 +26,7 @@ always @(posedge clk)begin
     //             reset, write_en, read_en, write_addr, read_addr, $signed(w_in_data));
 
     if(reset)begin 
-        w_out_data <= {(4*num_inputs){1'b0}} ;
+        w_out_data <= 4'b0000;
     end else begin 
         //check write en 
         if(write_en)begin 
@@ -40,7 +40,8 @@ always @(posedge clk)begin
             //load from mem array at read addr into w_out_data 
             
             for(k=0; k<num_inputs; k=k+1)begin 
-                w_out_data [(4*k)+:4] <= memory[(read_addr*num_inputs)+k];
+                w_out_data <= memory[read_addr];
+                //w_out_data [(4*k)+:4] <= memory[(read_addr*num_inputs)+k];
                 //$display("wb: addr=%0d weight=%0d", read_addr, $signed(memory[(read_addr*num_inputs)+k]));
             end
             
