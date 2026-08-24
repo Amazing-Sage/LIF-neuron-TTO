@@ -1,5 +1,5 @@
 // This file is for the core neuron logic (v_mem and stuff)
-`timescale 1ns / 1ps
+//`timescale 1ns / 1ps
 // Paste shared parameters directly into the module namespace
 `include "definitions.vh"
 //`include "../Memory_till/weight_buff.v"
