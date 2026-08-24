@@ -33,7 +33,7 @@ wire signed [7:0] v_mem_1;
 wire signed [3:0] v_mem_bit; 
 wire signed [3:0] v_mem_bit_1;
 
-always @(posedge clk or posedge rst_n) begin
+always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
       x_reg <= 16'd0;
   end else begin
