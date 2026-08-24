@@ -110,8 +110,8 @@ assign  mult_en = tile_read_en && (w_in !=0);
 
 //help quantizise into 4 bits and clamp interal 32 bit to 4 bit signed output 
 //? checks conition if true consition before : is chosed if not then after 
-assign v_mem_bit = ($signed(v_mem) >8'd7) ? 4'd7://upper clamp
-                ($signed(v_mem) < -8'd7) ? -4'd8://lower clamp 
+assign v_mem_bit = ($signed(v_mem) > $signed(8'd7)) ? 4'd7://upper clamp
+                ($signed(v_mem) < $signed(-8'd7)) ? -4'd8://lower clamp 
                 v_mem[3:0]; //sliced 4 bit value
 
 //define clock cycle parameters for refracoring cycles and global clock neuron 2
@@ -134,8 +134,8 @@ assign neuron_update_en_1= mult_en_1 && !is_refractor_1;
 //wire signed [7:0] products [0:num_inputs-1]; //expanded products that go into neuron summation 
 wire signed [7:0] leak_1 = v_mem_1 >>> `LEAK_SHIFT; 
 
-assign v_mem_bit_1 = ($signed(v_mem_1) >8'd7) ? 4'd7://upper clamp
-                ($signed(v_mem_1) < -8'd7) ? -4'd8://lower clamp 
+assign v_mem_bit_1 = ($signed(v_mem_1) >$signed(8'd7)) ? 4'd7://upper clamp
+                ($signed(v_mem_1) < $signed(-8'd7)) ? -4'd8://lower clamp 
                 v_mem_1[3:0]; //sliced 4 bit value
 
 

@@ -14,7 +14,7 @@ module weight_buffer #(
     //read interface (feed neuron) 
     input wire read_en,
     input wire [3:0] read_addr,
-    output reg signed [(4*num_inputs)-1:0] w_out_data //[(4*num_inputs)-1:0]
+    output reg signed [3:0] w_out_data //[(4*num_inputs)-1:0]
 );
 //memory array 4 bit signed weight
 reg signed [3:0] memory [0:15];
