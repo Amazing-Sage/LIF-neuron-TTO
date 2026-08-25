@@ -8,7 +8,7 @@ module lif_neuron #(
     parameter num_inputs =4)(
     input clk, 
     input reset, 
-    input wire signed [15:0] x_in, //(16*num_inputs)-1:0 
+    input wire signed [7:0] x_in, //(16*num_inputs)-1:0 
     
     //neruon1
     output reg spike_out,
