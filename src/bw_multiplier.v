@@ -24,7 +24,7 @@ module bw_multiplier(
 
     //wallace tree outputs
     wire signed [7:0] w_sum; 
-    wire [8:0] w_carry;
+    //wire [8:0] w_carry;
 
     //radix 4 booth grouping (4 bits)
     bw_gen gen(
@@ -73,12 +73,12 @@ module bw_multiplier(
     //     .carry(w_carry)
     // );
     assign w_sum= partial0+partial1;
-    assign w_carry = 9'b0;
+    //assign w_carry = 9'b0;
 
     //carry propagate adder (CPA)
     CPA CPA_unit(
         .sum(w_sum),
-        .carry(w_carry),
+        //.carry(w_carry),
         .product(product)
     );
 
