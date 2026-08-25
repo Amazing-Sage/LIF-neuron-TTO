@@ -21,7 +21,7 @@ reg signed [3:0] memory [0:15];
 
 //writing and reading 
 integer k;
-always @(posedge clk)begin 
+always @(posedge clk or posedge reset)begin 
     // $display("weight buffer: reset=%b write_en=%b read_en=%b write_addr=%0d read_addr=%0d data=%0d",
     //             reset, write_en, read_en, write_addr, read_addr, $signed(w_in_data));
 

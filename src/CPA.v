@@ -5,5 +5,5 @@ module CPA(
     output signed[7:0] product
 );
 
-    assign product = sum+(carry <<1);
+    assign product = sum;
 endmodule

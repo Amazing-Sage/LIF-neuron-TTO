@@ -57,7 +57,7 @@ weight_buffer #(
 
 //inputs into internal wires (for bw multiplier)///////////////////////////////////////////////
 //declared temp variables neruon 1
-reg signed [7:0] v_after_reset;
+//reg signed [7:0] v_after_reset;
 reg next_spike;
 reg signed [7:0] v_next;
 reg signed [7:0] sum_temp;
@@ -67,7 +67,7 @@ wire signed [7:0] total_sum; //signed keeps negitive numbers out
 assign total_sum = sum_pipeline_reg; //>>> 16;
 
 //declared temp variables neuron 2
-reg signed [7:0] v_after_reset_1;
+//reg signed [7:0] v_after_reset_1;
 reg next_spike_1;
 reg signed [7:0] v_next_1;
 reg signed [7:0] sum_temp_1;
@@ -93,7 +93,7 @@ assign neuron_update_en= mult_en && !is_refractor;
 //original wires signed logic is saved on personal notion
 wire signed [7:0] bw_products ; // output of each bw multiplier 
 //ire signed [7:0] products [0:num_inputs-1]; //expanded products that go into neuron summation 
-wire signed [7:0] leak = v_mem >>> `LEAK_SHIFT; 
+//wire signed [7:0] leak = v_mem >>> `LEAK_SHIFT; 
 
 // assign  tile_read_en = (x_in[3:0] !=4'b0000); //only read memory if there's a incoming spike
 // assign  mult_en = tile_read_en && (w_in !=0);//active high when valid spike input used for zero skipping
@@ -132,7 +132,7 @@ assign  mult_en_1 = tile_read_en_1 && (w_in !=0);//active high when valid spike 
 assign neuron_update_en_1= mult_en_1 && !is_refractor_1;
 
 //wire signed [7:0] products [0:num_inputs-1]; //expanded products that go into neuron summation 
-wire signed [7:0] leak_1 = v_mem_1 >>> `LEAK_SHIFT; 
+//wire signed [7:0] leak_1 = v_mem_1 >>> `LEAK_SHIFT; 
 
 assign v_mem_bit_1 = ($signed(v_mem_1) >$signed(8'd7)) ? 4'd7://upper clamp
                 ($signed(v_mem_1) < $signed(-8'd7)) ? -4'd8://lower clamp 
@@ -177,14 +177,14 @@ always @(*) begin
     v_next_calc =$signed(v_mem) - ($signed(v_mem)>>>`LEAK_SHIFT) +$signed(total_sum);
 
     //determine spike condition 
-    if($signed(v_next_calc) > $signed(`THREASHOLD))begin
+    if($signed(v_next_calc) > $signed(8'(`THREASHOLD)))begin
         next_spike= 1'b1;
         
         //reset first 
         //v_after_reset=$signed(v_mem) -$signed(`THREASHOLD);
 
         //after that then leak +integrate
-        v_next= $signed(v_next_calc) - $signed(`THREASHOLD);
+        v_next= $signed(v_next_calc) - $signed(8'(`THREASHOLD));
     end else begin 
         next_spike= 1'b0;
 
@@ -202,14 +202,14 @@ always @(*) begin
     v_next_calc_1 =$signed(v_mem_1) - ($signed(v_mem_1)>>>`LEAK_SHIFT) +$signed(total_sum_1);
 
     //determine spike condition 
-    if($signed(v_next_calc_1) > $signed(`THREASHOLD))begin
+    if($signed(v_next_calc_1) > $signed(8'(`THREASHOLD)))begin
         next_spike_1= 1'b1;
 
         //reset first 
        // v_after_reset_1=$signed(v_mem_1) -$signed(`THREASHOLD);
 
         //after that then leak +integrate
-        v_next_1=$signed(v_next_calc_1) - $signed(`THREASHOLD);
+        v_next_1=$signed(v_next_calc_1) - $signed(8'(`THREASHOLD));
 
        // v_next_calc= v_next; 
     end else begin 
